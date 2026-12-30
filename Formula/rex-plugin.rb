@@ -8,8 +8,8 @@ end
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex terminals"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.7.0/rex-plugin-0.7.0.tar.gz"
-  sha256 "a16ca142bb12362ec8bf746f5fb00831f5f3d8a301d7a5b02f756eca7cb2f694"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.8.0/rex-plugin-0.8.0.tar.gz"
+  sha256 "8b2c33ccdcb8cc63a84475920df2f643be9c438ad6bcbd917b9023d7efe1b0eb"
   license "MIT"
 
   depends_on "bat"
@@ -33,8 +33,12 @@ class RexPlugin < Formula
 
   def caveats
     <<~EOS
-      With the Rex and Zed CLIs on your PATH, configure the shortcuts and reload Rex:
+      For first-time setup, put the Rex and Zed CLIs on your PATH and run
         rex-plugin setup
+
+      After upgrades, open a new floating block. Your enabled tools stay the same.
+      If Rex still has rex-plugin 0.7 or earlier loaded, open the local finder once
+      or run rex config reload to activate automatic updates.
 
       In a terminal pane, press Option+F for files or Option+G for LazyGit.
 
@@ -50,6 +54,7 @@ class RexPlugin < Formula
   test do
     assert_match "setup", shell_output("#{bin}/rex-plugin --help")
     assert_path_exists libexec/"init.lua"
+    assert_path_exists libexec/"launch.lua"
     assert_path_exists libexec/"glow.json"
     assert_path_exists libexec/"themes/Merino.tmTheme"
     assert_path_exists libexec/"bat-cache/metadata.yaml"

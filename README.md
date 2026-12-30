@@ -18,7 +18,7 @@ Skip the cask install if you already have the `zed` CLI. Skip the trust command 
 
 Press **Tab** for a full preview and **Esc** to return to the finder. In either view, Enter opens the pane directory and selected file in Zed. For remote SSH setup, see [Other Rex hosts](https://github.com/bqx619/rex-plugin#other-rex-hosts). At the top level of LazyGit, Esc closes the floating block.
 
-To upgrade, run `brew upgrade bqx619/tap/rex-plugin` followed by `rex-plugin setup`.
+After initial setup, run `brew upgrade` as usual. The next floating block picks up the update and keeps your enabled tools. If Rex still has rex-plugin v0.7.0 or earlier loaded, see the [one-time migration notes](https://github.com/bqx619/rex-plugin#upgrade).
 
 To remove the managed shortcuts and uninstall the package, run these commands in order.
 
