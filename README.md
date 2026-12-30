@@ -4,6 +4,8 @@
 
 Open fzf with a directory tree and live file previews (**Option + F**) or LazyGit (**Option + G**) in a floating Rex terminal. Both start in the current pane directory and follow the Rex terminal's light or dark appearance.
 
+[Compare the Merino Light and Dark previews](https://github.com/bqx619/rex-plugin/tree/main/docs/appearance). The formula prepares a private bat theme cache and leaves your regular bat settings intact.
+
 ```sh
 brew install --cask zed
 brew tap bqx619/tap

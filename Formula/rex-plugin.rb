@@ -8,8 +8,8 @@ end
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex terminals"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.6.0/rex-plugin-0.6.0.tar.gz"
-  sha256 "c07635ca00106340b9a816488c295011db4f07b9f25920bc2c0f0f337165e509"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.7.0/rex-plugin-0.7.0.tar.gz"
+  sha256 "a16ca142bb12362ec8bf746f5fb00831f5f3d8a301d7a5b02f756eca7cb2f694"
   license "MIT"
 
   depends_on "bat"
@@ -28,6 +28,7 @@ class RexPlugin < Formula
     %w[bat fd fzf glow xan].each do |tool|
       (libexec/"tools").install_symlink formula_opt_bin(tool)/tool
     end
+    system libexec/"tools/bat", "cache", "--build", "--source", libexec, "--target", libexec/"bat-cache"
   end
 
   def caveats
@@ -50,13 +51,16 @@ class RexPlugin < Formula
     assert_match "setup", shell_output("#{bin}/rex-plugin --help")
     assert_path_exists libexec/"init.lua"
     assert_path_exists libexec/"glow.json"
+    assert_path_exists libexec/"themes/Merino.tmTheme"
+    assert_path_exists libexec/"bat-cache/metadata.yaml"
     assert_path_exists libexec/"tree"
     assert_predicate libexec/"reader", :executable?
     assert_match "quitOnTopLevelReturn: true", (libexec/"lazygit.yml").read
     assert_path_exists libexec/"remote"
     (testpath/"sample.rs").write("fn quartz() {}\n")
     rust = shell_output("#{libexec}/preview sample.rs")
-    assert_includes rust, "\e["
+    assert_includes rust, "\e[31mfn"
+    assert_includes rust, "\e[35mquartz"
     refute_match(/\e\[(?:38|48);2;/, rust)
     assert_match "1 fn quartz() {}", rust.gsub(/\e\[[0-9;]*m/, "")
     (testpath/"sample.md").write("# Quartz\n")
