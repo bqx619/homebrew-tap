@@ -2,7 +2,7 @@
 
 ## [Rex Plugin](https://github.com/bqx619/rex-plugin)
 
-Open fzf with a directory tree and live file previews (**Option + F**) or LazyGit (**Option + G**) in a floating Rex terminal. Both start in the current pane directory.
+Open fzf with a directory tree and live file previews (**Option + F**) or LazyGit (**Option + G**) in a floating Rex terminal. Both start in the current pane directory and follow the Rex terminal's light or dark appearance.
 
 ```sh
 brew install --cask zed
