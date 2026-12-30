@@ -8,8 +8,8 @@ end
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex terminals"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.4.0/rex-plugin-0.4.0.tar.gz"
-  sha256 "1fbf26e2d261d9e33323bdcc9ec463b085f8f50e1f57ff08930b1e6a40102cb8"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.5.0/rex-plugin-0.5.0.tar.gz"
+  sha256 "5fe122c5650a953bb135f24baa8c3aaff713c02018c48acab8e52410d7573878"
   license "MIT"
 
   depends_on "bat"
@@ -38,7 +38,7 @@ class RexPlugin < Formula
       In a terminal pane, press Option+F for files or Option+G for LazyGit.
 
       In the file finder, drag the divider or press Ctrl+R to change the layout.
-      Press Tab for a full preview and Esc to return. Enter opens the project and file in Zed.
+      Press Tab for a full preview and Esc to return. Enter opens the file in Zed from either view.
       For remote projects, configure SSH in Zed and enable Remote Control in Rex.
 
       Remove the managed settings before uninstalling:
