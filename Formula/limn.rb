@@ -1,7 +1,6 @@
 class Limn < Formula
   desc "Fast lexical syntax highlighter with ANSI and HTML output"
   homepage "https://github.com/ekesti/limn"
-  version "0.10.2"
   license "MIT"
 
   on_macos do
