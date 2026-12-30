@@ -8,8 +8,8 @@ end
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex terminals"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.5.0/rex-plugin-0.5.0.tar.gz"
-  sha256 "5fe122c5650a953bb135f24baa8c3aaff713c02018c48acab8e52410d7573878"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.5.1/rex-plugin-0.5.1.tar.gz"
+  sha256 "e65b2e0110ed65ecc605ce22da2fcfc4ea4db34708f143ca92ecf7f186bf1005"
   license "MIT"
 
   depends_on "bat"
@@ -49,7 +49,7 @@ class RexPlugin < Formula
   test do
     assert_match "setup", shell_output("#{bin}/rex-plugin --help")
     assert_path_exists libexec/"init.lua"
-    assert_predicate libexec/"tree", :executable?
+    assert_path_exists libexec/"tree"
     assert_predicate libexec/"reader", :executable?
     assert_match "quitOnTopLevelReturn: true", (libexec/"lazygit.yml").read
     assert_path_exists libexec/"remote"
@@ -59,6 +59,9 @@ class RexPlugin < Formula
     assert_match "1 fn quartz() {}", rust.gsub(/\e\[[0-9;]*m/, "")
     (testpath/"sample.md").write("# Quartz\n")
     assert_match "Quartz", shell_output("#{libexec}/preview sample.md")
+    (testpath/"tree-state").write("")
+    ENV["REX_PLUGIN_TREE"] = (testpath/"tree-state").to_s
+    assert_match "sample.md", shell_output("perl #{libexec}/tree list")
     (testpath/"table.csv").write("name,score\nAda,42\n")
     table = shell_output("#{libexec}/preview table.csv")
     assert_match "Ada", table
