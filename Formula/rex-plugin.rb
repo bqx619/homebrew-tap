@@ -1,8 +1,15 @@
+class ZedRequirement < Requirement
+  fatal true
+  cask "zed"
+
+  satisfy(build_env: false) { which("zed") }
+end
+
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex terminals"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.3.0/rex-plugin-0.3.0.tar.gz"
-  sha256 "f339d24222720f58beacf33266ffd8cefeaa670d37c856fb966e8372c4e440e2"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.4.0/rex-plugin-0.4.0.tar.gz"
+  sha256 "1fbf26e2d261d9e33323bdcc9ec463b085f8f50e1f57ff08930b1e6a40102cb8"
   license "MIT"
 
   depends_on "bat"
@@ -11,6 +18,7 @@ class RexPlugin < Formula
   depends_on "glow"
   depends_on "lazygit"
   depends_on "xan"
+  depends_on ZedRequirement
 
   uses_from_macos "perl"
 
@@ -24,13 +32,14 @@ class RexPlugin < Formula
 
   def caveats
     <<~EOS
-      With the Rex CLI on your PATH, configure the shortcuts and reload Rex:
+      With the Rex and Zed CLIs on your PATH, configure the shortcuts and reload Rex:
         rex-plugin setup
 
       In a terminal pane, press Option+F for files or Option+G for LazyGit.
 
       In the file finder, drag the divider or press Ctrl+R to change the layout.
-      Press Tab for a full preview and Esc to return. Press g to jump to a line.
+      Press Tab for a full preview and Esc to return. Enter opens the project and file in Zed.
+      For remote projects, configure SSH in Zed and enable Remote Control in Rex.
 
       Remove the managed settings before uninstalling:
         rex-plugin unset
@@ -42,6 +51,8 @@ class RexPlugin < Formula
     assert_path_exists libexec/"init.lua"
     assert_predicate libexec/"tree", :executable?
     assert_predicate libexec/"reader", :executable?
+    assert_match "quitOnTopLevelReturn: true", (libexec/"lazygit.yml").read
+    assert_path_exists libexec/"remote"
     (testpath/"sample.rs").write("fn quartz() {}\n")
     rust = shell_output("#{libexec}/preview sample.rs")
     assert_includes rust, "\e["
