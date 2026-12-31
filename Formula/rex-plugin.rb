@@ -8,8 +8,8 @@ end
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex and Herdr"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.9.0/rex-plugin-0.9.0.tar.gz"
-  sha256 "e53bb536285d0e7219c51993e9c7eb92c69b2378bff245f0e3cc94acbef823e0"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.9.1/rex-plugin-0.9.1.tar.gz"
+  sha256 "2d29d08132ad492bb2dfdf6addf0d9bdfcb8cb94042e362e4e07c887fc646083"
   license "MIT"
 
   depends_on "bat"
