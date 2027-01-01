@@ -1,15 +1,8 @@
-class ZedRequirement < Requirement
-  fatal true
-  cask "zed"
-
-  satisfy(build_env: false) { which("zed") }
-end
-
 class RexPlugin < Formula
   desc "Floating file finder and LazyGit shortcuts for Rex and Herdr"
   homepage "https://github.com/bqx619/rex-plugin"
-  url "https://github.com/bqx619/rex-plugin/releases/download/v0.9.1/rex-plugin-0.9.1.tar.gz"
-  sha256 "2d29d08132ad492bb2dfdf6addf0d9bdfcb8cb94042e362e4e07c887fc646083"
+  url "https://github.com/bqx619/rex-plugin/releases/download/v0.10.0/rex-plugin-0.10.0.tar.gz"
+  sha256 "d5ecfc0ce259f1450bd1448a64c226d15d789db0b14d4547984ceb178da09539"
   license "MIT"
 
   depends_on "bat"
@@ -18,7 +11,6 @@ class RexPlugin < Formula
   depends_on "glow"
   depends_on "lazygit"
   depends_on "xan"
-  depends_on ZedRequirement
 
   uses_from_macos "perl"
 
@@ -33,11 +25,14 @@ class RexPlugin < Formula
 
   def caveats
     <<~EOS
-      For Rex, put the Rex and Zed CLIs on your PATH and run
+      For Rex, put the Rex CLI on your PATH and run
         rex-plugin setup
 
-      For Herdr desktop, open the app once. With herdr-app, hc and zed on your PATH, run
+      For Herdr desktop, open the app once. With herdr-app and hc on your PATH, run
         rex-plugin setup --herdr
+
+      Files open in the system default app. For a project and file together, add
+      --editor zed or --editor winc to either setup command. Install that CLI separately.
 
       After upgrades, open a new floating block. Your enabled tools stay the same.
       If Rex still has rex-plugin 0.7 or earlier loaded, open the local finder once
@@ -46,22 +41,23 @@ class RexPlugin < Formula
       In a terminal pane, press Option+F for files or Option+G for LazyGit.
 
       In the file finder, drag the divider or press Ctrl+R to change the layout.
-      Press Tab for a full preview and Esc to return. Enter opens the file in Zed from either view.
-      For remote projects, configure SSH in Zed and enable Remote Control in Rex.
+      Press Tab for a full preview and Esc to return. Enter opens the file from either view.
+      Remote files open as downloaded copies by default. Zed and Winc use SSH for remote projects.
 
       Before uninstalling, remove the settings for each app you configured.
-        rex-plugin unset           (Rex)
-        rex-plugin unset --herdr   (Herdr desktop)
+        rex-plugin unset           # Rex
+        rex-plugin unset --herdr   # Herdr desktop
     EOS
   end
 
   test do
-    assert_match "setup", shell_output("#{bin}/rex-plugin --help")
+    assert_match "--editor zed|winc", shell_output("#{bin}/rex-plugin --help")
     assert_path_exists libexec/"init.lua"
     assert_path_exists libexec/"launch.lua"
     assert_path_exists libexec/"herdr.js"
     assert_path_exists libexec/"herdr-setup"
     assert_predicate libexec/"herdr-finish", :executable?
+    assert_predicate libexec/"open-ssh", :executable?
     assert_path_exists libexec/"glow.json"
     assert_path_exists libexec/"themes/Merino.tmTheme"
     assert_path_exists libexec/"bat-cache/metadata.yaml"
