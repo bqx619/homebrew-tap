@@ -31,8 +31,8 @@ class RexPlugin < Formula
       For Herdr desktop, open the app once. With herdr-app and hc on your PATH, run
         rex-plugin setup --herdr
 
-      Files open in the system default app. For a project and file together, add
-      --editor zed or --editor winc to either setup command. Install that CLI separately.
+      No editor is required. Files open in the system default app.
+      See rex-plugin --help for optional editor settings.
 
       After upgrades, open a new floating block. Your enabled tools stay the same.
       If Rex still has rex-plugin 0.7 or earlier loaded, open the local finder once
@@ -42,7 +42,7 @@ class RexPlugin < Formula
 
       In the file finder, drag the divider or press Ctrl+R to change the layout.
       Press Tab for a full preview and Esc to return. Enter opens the file from either view.
-      Remote files open as downloaded copies by default. Zed and Winc use SSH for remote projects.
+      Remote files open as downloaded copies by default.
 
       Before uninstalling, remove the settings for each app you configured.
         rex-plugin unset           # Rex
@@ -51,7 +51,7 @@ class RexPlugin < Formula
   end
 
   test do
-    assert_match "--editor zed|winc", shell_output("#{bin}/rex-plugin --help")
+    assert_match "system default app", shell_output("#{bin}/rex-plugin --help")
     assert_path_exists libexec/"init.lua"
     assert_path_exists libexec/"launch.lua"
     assert_path_exists libexec/"herdr.js"
@@ -82,5 +82,15 @@ class RexPlugin < Formula
     table = shell_output("#{libexec}/preview table.csv")
     assert_match "Ada", table
     assert_match "│", table
+
+    # Only the system opener is available. Never launch a desktop app during brew test.
+    (testpath/"open").write <<~SH
+      #!/bin/sh
+      printf '%s\\n' "$@"
+    SH
+    (testpath/"open").chmod 0755
+    with_env(PATH: testpath.to_s, REX_PLUGIN_EDITOR: nil, REX_PLUGIN_SSH: nil) do
+      assert_equal (testpath/"sample.rs").to_s, shell_output("#{libexec}/edit #{testpath}/sample.rs").chomp
+    end
   end
 end
